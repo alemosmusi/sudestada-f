@@ -1,5 +1,3 @@
-"use client";
-
 import Image from "next/image";
 
 export default function PequeSurfPage() {
@@ -70,7 +68,7 @@ export default function PequeSurfPage() {
         {/* FOTO */}
         <div className="relative w-full h-80 rounded-xl overflow-hidden shadow">
           <Image
-            src="/clases-peque3.avif"
+            src="/clases-peque3-optimized.avif"
             alt="Niños surf"
             fill
             className="object-cover"

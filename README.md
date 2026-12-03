@@ -1,36 +1,32 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Sudestada Pinamar
 
-## Getting Started
+Sitio web de la Escuela de Surf Sudestada, en Pinamar. Está construido con Next.js y se publica como archivos estáticos para poder servirlo desde un servidor web como Nginx, sin un proceso Node activo en producción.
 
-First, run the development server:
+## Requisitos
+
+- Node.js 20.9 o posterior
+- npm
+
+## Desarrollo local
 
 ```bash
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abrí [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Generar el sitio estático
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm ci
+npm run build
+```
 
-## Learn More
+Next.js genera el sitio completo en `out/`. Para revisar el resultado, serví esa carpeta con un servidor estático que respete los directorios con `index.html`; por ejemplo, la ruta `/clases/surf/` corresponde a `out/clases/surf/index.html`.
 
-To learn more about Next.js, take a look at the following resources:
+El sitio no procesa formularios ni almacena datos. Las consultas y reservas se hacen directamente por WhatsApp o Instagram.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Publicación
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+La carpeta `out/` es el artefacto que se podrá copiar al directorio web de la VPS cuando se apruebe la migración. Este repositorio no modifica DNS, Vercel, Nginx ni la VPS. Antes de una publicación real hay que revisar el inventario DNS vigente, preparar el sitio en un host de prueba y acordar el cambio de tráfico con la titular del dominio.

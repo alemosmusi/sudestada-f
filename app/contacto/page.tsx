@@ -1,7 +1,4 @@
-"use client";
-
 import Image from "next/image";
-import Link from "next/link";
 
 export default function ContactoPage() {
   return (
@@ -36,9 +33,10 @@ export default function ContactoPage() {
         <div className="flex flex-col md:flex-row items-center justify-center gap-10">
 
           {/* WhatsApp */}
-          <Link
+          <a
             href="https://wa.me/5492254587288"
             target="_blank"
+            rel="noopener noreferrer"
             className="flex flex-col items-center gap-3 hover:scale-105 transition"
           >
             <Image
@@ -50,12 +48,13 @@ export default function ContactoPage() {
             <span className="text-xl font-semibold text-sky-800">
               WhatsApp
             </span>
-          </Link>
+          </a>
 
           {/* Instagram */}
-          <Link
+          <a
             href="https://www.instagram.com/sudestadapinamar/"
             target="_blank"
+            rel="noopener noreferrer"
             className="flex flex-col items-center gap-3 hover:scale-105 transition"
           >
             <Image
@@ -67,7 +66,7 @@ export default function ContactoPage() {
             <span className="text-xl font-semibold text-sky-800">
               Instagram
             </span>
-          </Link>
+          </a>
         </div>
 
         {/* MAPA */}

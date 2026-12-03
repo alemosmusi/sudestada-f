@@ -1,5 +1,3 @@
-"use client";
-
 import Image from "next/image";
 
 export default function ClasesSurfPage() {
@@ -29,7 +27,7 @@ export default function ClasesSurfPage() {
         {/* FOTO */}
         <div className="relative w-full h-80 rounded-xl overflow-hidden shadow">
           <Image
-            src="/clases_surf2.jpg"
+            src="/clases-surf-olas.avif"
             alt="Clases de surf"
             fill
             className="object-cover"
@@ -133,7 +131,7 @@ export default function ClasesSurfPage() {
         {/* FOTO */}
         <div className="relative w-full h-80 rounded-xl overflow-hidden shadow">
           <Image
-            src="/clases-surf5.jpg"
+            src="/clases-surf5.avif"
             alt="Surf en familia"
             fill
             className="object-cover"
@@ -147,7 +145,7 @@ export default function ClasesSurfPage() {
         {/* FOTO */}
         <div className="relative w-full h-80 rounded-xl overflow-hidden shadow">
           <Image
-            src="/clases-surf6.avif"
+            src="/clases-surf-grupo.avif"
             alt="Surf en grupo"
             fill
             className="object-cover"

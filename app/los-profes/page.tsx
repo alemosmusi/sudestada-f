@@ -8,13 +8,13 @@ export default function LosProfesPage() {
     { nombre: "PATO", foto: "/profe_pato.jpeg" },
     { nombre: "PAO", foto: "/profe_pao.jpg" },
     { nombre: "COTI", foto: "/profe_coti.jpg" },
-    { nombre: "JONI", foto: "/profe_joni.jpeg" },
+    { nombre: "JONI", foto: "/profe-joni.avif" },
     { nombre: "LUCAS", foto: "/profe_lucas.jpeg" },
     { nombre: "NICO", foto: "/profe_nico.jpg" },
-    { nombre: "NICO", foto: "/profe_nico2.jpeg" },
+    { nombre: "NICO", foto: "/profe-nico-2.avif" },
     { nombre: "CAMI", foto: "/profe_cami.jpg" },
-    { nombre: "LICHA", foto: "/profe_lichaa.jpg" },
-    { nombre: "MAX", foto: "/profe_max.jpg" },
+    { nombre: "LICHA", foto: "/profe-lichaa.avif" },
+    { nombre: "MAX", foto: "/profe-max.avif" },
     { nombre: "LA NEGRA", foto: "/profe_lanegra.jpg" },
   ];
 
@@ -54,7 +54,7 @@ export default function LosProfesPage() {
 
         <div className="relative w-full aspect-[4/3] rounded-xl overflow-hidden shadow">
           <Image
-            src="/los-profes2.jpg"
+            src="/los-profes-equipo.avif"
             alt="Los profes Sudestada"
             fill
             className="object-contain bg-black"
