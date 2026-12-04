@@ -1,28 +1,17 @@
-"use client";
-
-import { useEffect } from "react";
+const whatsapp = "https://wa.me/5492254587288?text=Hola%20Sudestada%2C%20quiero%20consultar%20por%20las%20clases";
+const instagram = "https://www.instagram.com/sudestadapinamar/";
 
 export default function ReviewsSection() {
-
-  useEffect(() => {
-    // carga el script solo en el cliente
-    const script = document.createElement("script");
-    script.src = "https://elfsightcdn.com/platform.js";
-    script.async = true;
-    document.body.appendChild(script);
-  }, []);
-
   return (
-    <section className="max-w-5xl mx-auto py-16 px-6">
-      <h2 className="text-3xl font-bold text-sky-700 text-center">
-        Opiniones de nuestros alumnos
-      </h2>
-
-      <div className="mt-8">
-        <div
-          className="elfsight-app-bb4d7e4c-95eb-4e0a-aece-5dfc814bcff3"
-          data-elfsight-app-lazy
-        ></div>
+    <section className="booking-callout" aria-labelledby="booking-title">
+      <div>
+        <p className="eyebrow">Tu próximo día de mar</p>
+        <h2 id="booking-title">¿Nos encontramos en la playa?</h2>
+        <p>Escribinos y te ayudamos a elegir la propuesta para vos.</p>
+      </div>
+      <div className="button-row">
+        <a className="button button-light" href={whatsapp} target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
+        <a className="button button-outline-light" href={instagram} target="_blank" rel="noopener noreferrer">Ver Instagram</a>
       </div>
     </section>
   );

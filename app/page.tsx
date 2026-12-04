@@ -1,144 +1,105 @@
-import Link from "next/link";
+import Image from "next/image";
 import ReviewsSection from "./components/ReviewsSection";
 
+const activities = [
+  {
+    title: "Surf",
+    summary: "Primeras olas, nivel medio y perfeccionamiento.",
+    image: "/surffotohome.avif",
+    href: "/clases/surf/",
+    alt: "Clase de surf en el mar",
+  },
+  {
+    title: "Paddle surf",
+    summary: "Una forma distinta de encontrarte con el mar.",
+    image: "/supfotohome.avif",
+    href: "/clases/sup/",
+    alt: "Paddle surf en Pinamar",
+  },
+  {
+    title: "Aguas abiertas",
+    summary: "Natación en el mar con acompañamiento profesional.",
+    image: "/aguasfotohome.avif",
+    href: "/clases/aguas-abiertas/",
+    alt: "Nadadores en aguas abiertas",
+  },
+  {
+    title: "Peque surf",
+    summary: "Juego, agua y primeras experiencias para chicos.",
+    image: "/pequefotohome.avif",
+    href: "/clases/peque-surf/",
+    alt: "Actividad de surf para chicos",
+  },
+];
+
 export default function Home() {
-
-  const mensaje = encodeURIComponent("Hola Sudestada! Quiero reservar una clase 🌊");
-  const whatsapp = `https://wa.me/5492254587288?text=${mensaje}`;
-
-
-
-
-
-
-
   return (
-    <main className="min-h-screen bg-sky-50">
+    <main>
+      <section className="hero" aria-labelledby="hero-title">
+        <Image
+          src="/fotohome.avif"
+          alt="El mar de Pinamar, hogar de Sudestada"
+          fill
+          priority
+          sizes="100vw"
+          className="hero-image"
+        />
+        <div className="hero-shade" />
+        <div className="hero-content">
+          <p className="hero-location">Pinamar · Buenos Aires</p>
+          <h1 id="hero-title">El mar nos encuentra.</h1>
+          <p className="hero-subtitle">Surf, agua y buenos momentos en nuestra casita de playa.</p>
+          <div className="button-row">
+            <a className="button button-primary" href="https://wa.me/5492254587288?text=Hola%20Sudestada%21%20Quiero%20reservar%20una%20clase" target="_blank" rel="noopener noreferrer">Reservar una clase</a>
+            <a className="button button-outline-light" href="#propuestas">Conocé las propuestas</a>
+          </div>
+        </div>
+        <a className="scroll-cue" href="#propuestas" aria-label="Bajar a las actividades">↓</a>
+      </section>
 
-      {/* HERO */}
-      <section
-        className="h-[90vh] flex items-center justify-center text-center bg-cover bg-center"
-        style={{
-          backgroundImage:
-            "url('/fotohome.avif')"
-        }}
-      >
-        <div className="backdrop-brightness-75 p-6 rounded-xl">
+      <section className="intro-section">
+        <p className="eyebrow">Escuela de surf · Pinamar</p>
+        <h2>Un lugar para aprender,<br className="desktop-break" /> compartir y disfrutar del mar.</h2>
+        <p>Desde 2013 hacemos de la playa un espacio para encontrarnos con las olas, en familia y con amigos.</p>
+      </section>
 
-          <h1 className="text-5xl font-extrabold text-white drop-shadow-lg">
-            SUDESTADA 
-          </h1>
+      <section className="activities-section" id="propuestas" aria-labelledby="activities-title">
+        <div className="section-heading">
+          <div>
+            <p className="eyebrow">Elegí tu manera</p>
+            <h2 id="activities-title">Propuestas para todos</h2>
+          </div>
+          <a href="/contacto/" className="text-link">¿Tenés dudas? Hablemos →</a>
+        </div>
 
-          <p className="mt-4 text-xl text-white">
-            ESCUELA DE SURF
-          </p>
-
-          <a href={whatsapp} target="_blank" rel="noopener noreferrer">
-            <button className="mt-6 px-8 py-3 text-lg font-semibold rounded-full shadow-xl bg-cyan-400 hover:bg-cyan-300 transition">
-              Reservar por WhatsApp
-            </button>
-          </a>
-
+        <div className="activity-grid">
+          {activities.map((activity, index) => (
+            <a href={activity.href} className={`activity-card activity-card-${index + 1}`} key={activity.title}>
+              <Image src={activity.image} alt={activity.alt} fill sizes="(max-width: 680px) 100vw, (max-width: 980px) 50vw, 25vw" />
+              <span className="card-shade" />
+              <span className="activity-copy">
+                <span className="activity-title">{activity.title}</span>
+                <span className="activity-summary">{activity.summary}</span>
+                <span className="activity-arrow" aria-hidden="true">↗</span>
+              </span>
+            </a>
+          ))}
         </div>
       </section>
 
-      {/* SERVICIOS */}
-{/* SERVICIOS */}
-<section className="max-w-5xl mx-auto py-16 px-6">
+      <section className="story-section">
+        <div className="story-image">
+          <Image src="/quienes-somos1.avif" alt="La casita de playa de Sudestada" fill sizes="(max-width: 760px) 100vw, 50vw" />
+        </div>
+        <div className="story-copy">
+          <p className="eyebrow">Nuestra historia</p>
+          <h2>Una casita de playa, muchas historias.</h2>
+          <p>Sudestada nació como un proyecto familiar y como una forma de compartir el amor por el surf, el mar y las olas. Con el tiempo se sumó un equipo que vive esa misma pasión.</p>
+          <a href="/quienes-somos/" className="text-link">Conocé Sudestada →</a>
+        </div>
+      </section>
 
-  <h2 className="text-3xl font-bold text-sky-700 text-center">
-    NUESTRAS PROPUESTAS
-  </h2>
-
-  <div className="grid md:grid-cols-2 gap-6 mt-8">
-
-    {/* SURF */}
-    <Link
-      href="/clases/surf"
-      className="relative h-56 rounded-xl overflow-hidden shadow group cursor-pointer"
-    >
-      <div
-        className="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition"
-        style={{ backgroundImage: "url('/surffotohome.avif')" }}
-      />
-
-      <div className="absolute inset-0 bg-black/50" />
-
-      <div className="relative z-10 h-full flex flex-col items-center justify-center text-center text-white px-4">
-        <h3 className="text-2xl font-bold">SURF</h3>
-        <p className="text-sm opacity-90">
-          Iniciación • Nivel medio • Perfeccionamiento
-        </p>
-      </div>
-    </Link>
-
-    {/* SUP */}
-    <Link
-      href="/clases/sup"
-      className="relative h-56 rounded-xl overflow-hidden shadow group cursor-pointer"
-    >
-      <div
-        className="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition"
-        style={{ backgroundImage: "url('/supfotohome.avif')" }}
-      />
-
-      <div className="absolute inset-0 bg-black/50" />
-
-      <div className="relative z-10 h-full flex flex-col items-center justify-center text-center text-white px-4">
-        <h3 className="text-2xl font-bold">PADDLE SURF (SUP)</h3>
-        <p className="text-sm opacity-90">
-          Iniciación • Nivel medio 
-        </p>
-      </div>
-    </Link>
-
-    {/* AGUAS ABIERTAS */}
-    <Link
-      href="/clases/aguas-abiertas"
-      className="relative h-56 rounded-xl overflow-hidden shadow group cursor-pointer"
-    >
-      <div
-        className="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition"
-        style={{ backgroundImage: "url('/aguasfotohome.avif')" }}
-      />
-
-      <div className="absolute inset-0 bg-black/50" />
-
-      <div className="relative z-10 h-full flex flex-col items-center justify-center text-center text-white px-4">
-        <h3 className="text-2xl font-bold">AGUAS ABIERTAS</h3>
-        <p className="text-sm opacity-90">
-          clases privadas y grupales
-        </p>
-      </div>
-    </Link>
-
-    {/* PEQUE SURF */}
-    <Link
-      href="/clases/peque-surf"
-      className="relative h-56 rounded-xl overflow-hidden shadow group cursor-pointer"
-    >
-      <div
-        className="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition"
-        style={{ backgroundImage: "url('/pequefotohome.avif')" }}
-      />
-
-      <div className="absolute inset-0 bg-black/50" />
-
-      <div className="relative z-10 h-full flex flex-col items-center justify-center text-center text-white px-4">
-        <h3 className="text-2xl font-bold">PEQUE SURF</h3>
-        <p className="text-sm opacity-90">
-          aprender jugando 
-        </p>
-      </div>
-    </Link>
-
-  </div>
-
-</section>
-
-<ReviewsSection />
-
-
+      <ReviewsSection />
     </main>
   );
 }

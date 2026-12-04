@@ -1,5 +1,3 @@
-"use client";
-
 import Image from "next/image";
 
 export default function AguasAbiertasPage() {
@@ -31,7 +29,7 @@ export default function AguasAbiertasPage() {
         {/* FOTO */}
         <div className="relative w-full h-80 rounded-xl overflow-hidden shadow">
           <Image
-            src="/clases-aguas2.jpg"
+            src="/clases-aguas2.avif"
             alt="Clases de aguas abiertas"
             fill
             className="object-cover"
@@ -84,7 +82,7 @@ export default function AguasAbiertasPage() {
         {/* FOTO */}
         <div className="relative w-full h-80 rounded-xl overflow-hidden shadow">
           <Image
-            src="/clases-aguas4.jpg"
+            src="/clases-aguas4.avif"
             alt="Nivel avanzado aguas abiertas"
             fill
             className="object-cover"
